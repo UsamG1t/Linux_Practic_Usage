@@ -1116,6 +1116,8 @@ esac
 </code></pre></div>
 <ul>
 <li>При вызове <code>./multitask.sh today</code>, необходимо вывести календарь, оставив в нём заголовок и единственную строку с днями текущей недели:</li>
+<li>Первую часть можно вывести с помощью <code>head</code></li>
+<li>Для второй части можно взять значение <code>date</code>, с помощью <code>cut -d' ' -f2</code> получить текущий день, а затем с помощью grep найти и вывести нужную неделю</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="gp">[user@localhost] $ </span>./multitask.sh<span class="w"> </span>today
 <span class="go">     Март 2026        </span>
@@ -1123,9 +1125,6 @@ esac
 <span class="go">30 31</span>
 <span class="gp">[user@localhost] $ </span>
 </code></pre></div>
-<pre><code> + Первую часть можно вывести с помощью `head`
- + Для второй части можно взять значение `date`, с помощью `cut -d' ' -f2` получить текущий день, а затем с помощью grep найти и вывести нужную неделю
-</code></pre>
 <ul>
 <li>При вызове <code>./multitask.sh create &lt;Name&gt;</code>, необходимо создать файл <code>/tmp/&lt;Name&gt;</code>, и заполнить его вводом с экрана </li>
 </ul>
