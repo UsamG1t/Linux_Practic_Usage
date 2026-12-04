@@ -1,0 +1,1321 @@
+
+
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Материалы курса по практическому использованию Linux">
+      
+      
+      
+        <link rel="canonical" href="https://usamg1t.github.io/Linux_Practic_Usage/FileSystem-Mounting/index.html">
+      
+      
+      
+      
+        <link rel="prev" href="../Boot-EFI/%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0%20%D0%9E%D0%A1%20%D0%B8%20EFI.html">
+      
+      
+        <link rel="next" href="./%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%BE%D0%B9%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%BA%D1%81%D1%82.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Структура файловой системы - Практическое использование Linux</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Перейти к содержанию
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../index.html" title="Практическое использование Linux" class="md-header__button md-logo" aria-label="Практическое использование Linux" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Навигация</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Практическое использование Linux
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Структура файловой системы
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Поиск</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Поиск">
+  <button type="button" class="md-search__button">
+    Поиск
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Практическое использование Linux" class="md-nav__button md-logo" aria-label="Практическое использование Linux" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Практическое использование Linux
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  README
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Boot EFI
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Boot EFI
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Boot-EFI/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Загрузка ОС, EFI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Boot-EFI/%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0%20%D0%9E%D0%A1%20%D0%B8%20EFI,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%BA%D1%81%D1%82.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Загрузка ОС и EFI, полный текст
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Boot-EFI/%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0%20%D0%9E%D0%A1%20%D0%B8%20EFI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Загрузка ОС и EFI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FileSystem Mounting
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  FileSystem Mounting
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Структура файловой системы
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="index.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Структура файловой системы
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#самостоятельная-работа" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Самостоятельная работа
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Самостоятельная работа">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#подготовка-стенда" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Подготовка стенда.
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#настройка-nfs-сервера" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Настройка NFS-сервера
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#настройка-nfs-клиента" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Настройка NFS-клиента
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#проверка-монтирования-и-автомонтирование" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Проверка монтирования и автомонтирование
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%BE%D0%B9%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%BA%D1%81%D1%82.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Структура файловой системы, полный текст
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%BE%D0%B9%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Структура файловой системы
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Process Management
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Process Management
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Process-Management/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Управление процессами
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Process-Management/%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%B0%D0%BC%D0%B8,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%BA%D1%81%D1%82.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Управление процессами, полный текст
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Process-Management/%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%B0%D0%BC%D0%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Что такое процесс?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SystemServices
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  SystemServices
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SystemServices/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Принципы настройки сетевых служб
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SystemServices/%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D1%8B%D1%85%20%D1%81%D0%BB%D1%83%D0%B6%D0%B1,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%BA%D1%81%D1%82.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Перманентная настройка сети с помощью systemd-networkd
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SystemServices/%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D1%8B%D1%85%20%D1%81%D0%BB%D1%83%D0%B6%D0%B1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Принципы настройки сетевых служб
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Terminal Shell
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Terminal Shell
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Terminal-Shell/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Работа в командной строке
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Terminal-Shell/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%D0%B2%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%BE%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B5,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%BA%D1%81%D1%82.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Работа в командной строке, полный текст
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Terminal-Shell/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%D0%B2%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%BE%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Работа в командной строке
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#самостоятельная-работа" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Самостоятельная работа
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Самостоятельная работа">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#подготовка-стенда" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Подготовка стенда.
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#настройка-nfs-сервера" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Настройка NFS-сервера
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#настройка-nfs-клиента" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Настройка NFS-клиента
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#проверка-монтирования-и-автомонтирование" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Проверка монтирования и автомонтирование
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="структура-файловой-системы">Структура файловой системы</h1>
+<p>В данной директории расположены материалы и задания по лекции «Структура файловой системы»</p>
+<ul>
+<li><a href="./Структура%20файловой%20системы.html">Конспект</a> лекции</li>
+<li><a href="./Структура%20файловой%20системы,%20полный%20текст.html">Текстовая версия</a> лекции</li>
+</ul>
+<h2 id="самостоятельная-работа">Самостоятельная работа</h2>
+<p>В рамках самостоятельной работы слушателям предлагается самостоятельно исследовать вопрос подключения сетевой файловой системы. Для этого необходимо создать две ВМ, объединить в сеть и настроить соответствующие сервисы.</p>
+<h4 id="подготовка-стенда">Подготовка стенда.</h4>
+<p>Работаем с <a href="https://github.com/UsamG1t/Nets_ASVK_Labs/blob/master/01_FirstStart/%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BB%D0%B0%D0%B1%D0%BE%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%BD%D1%8B%D1%85.md#%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D0%B2%D0%B8%D1%80%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85-%D0%BC%D0%B0%D1%88%D0%B8%D0%BD">ВМ для лабораторных работ</a> по сетевым технологиям
+ + Так просто проще настраивать всё
+     + С точностью до правильных интерфейсов можно повторить с любым образом
+ + Есть удобные способы управления и взаимодействия с ВМ
+     + <a href="https://github.com/FrBrGeorge/vbsnap">Shell-сценарии</a> (Linux only)
+     + Python-пакет <a href="https://github.com/usamg1t/neuropysnap">PySnap</a> (Кроссплатформенный!)</p>
+<div class="highlight"><pre><span></span><code><span class="gp">[user@localhost: ~] $  </span><span class="nb">cd</span><span class="w"> </span>/tmp
+<span class="gp">[user@localhost: /tmp] $  </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
+<span class="gp">[user@localhost: /tmp] $  </span><span class="nb">source</span><span class="w"> </span>venv/bin/activate
+<span class="gp">[user@localhost: /tmp (venv)] $  </span>pip<span class="w"> </span>install<span class="w"> </span>~/Downloads/pysnap-0.1.1-py3-none-any.whl
+
+<span class="go">Processing /home/papillon_rouge/Downloads/pysnap-0.1.1-py3-none-any.whl  </span>
+<span class="go">&lt;…&gt;</span>
+<span class="go">Successfully installed prompt_toolkit-3.0.52 pysnap-0.1.1 pyte-0.8.2 wcwidth-0.6.0</span>
+
+<span class="gp">[user@localhost: /tmp (venv)] $ </span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gp">[user@localhost: /tmp (venv)] $ </span>pysnap<span class="w"> </span>import<span class="w"> </span>/path/to/your/image.ova<span class="w"> </span>BaseName
+<span class="gp">[user@localhost: /tmp (venv)] $ </span>pysnap<span class="w"> </span>protosettings<span class="w"> </span>BaseName
+<span class="gp">[user@localhost: /tmp (venv)] $ </span>pysnap<span class="w"> </span>clone<span class="w"> </span>Basename<span class="w"> </span>PC1<span class="w"> </span>intnet
+<span class="gp">[user@localhost: /tmp (venv)] $ </span>pysnap<span class="w"> </span>clone<span class="w"> </span>BaseName<span class="w"> </span>PC2<span class="w"> </span>intnet
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gp">[user@localhost: /tmp (venv)] $ </span>pysnap<span class="w"> </span>connect<span class="w"> </span>PC1
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gp">[user@localhost: /tmp (venv)] $ </span>pysnap<span class="w"> </span>connect<span class="w"> </span>PC2
+</code></pre></div>
+<p>После подключения и ввода логина и пароля <strong>сразу</strong> необходимо будет включить <a href="https://github.com/UsamG1t/Nets_ASVK_Labs/blob/master/02_SystemGreetings/%D0%97%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%BE%20%D1%81%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BE%D0%B9.md#%D1%81%D0%B4%D0%B0%D1%87%D0%B0-%D1%81%D0%B0%D0%BC%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D1%85-%D1%80%D0%B0%D0%B1%D0%BE%D1%82">запись отчёта</a> на обеих ВМ. </p>
+<p>На каждой из ВМ необходимо задать IP-адрес и включить интерфейс:</p>
+<p><code>@PC1</code>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC1 ~]# </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>eth1<span class="w"> </span>up
+<span class="gp">[root@PC1 ~]# </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>dev<span class="w"> </span>eth1<span class="w"> </span><span class="m">10</span>.0.10.1/24
+<span class="gp">[root@PC1 ~]#</span>
+</code></pre></div></p>
+<p><code>@PC2</code>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC2 ~]# </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>eth1<span class="w"> </span>up
+<span class="gp">[root@PC2 ~]# </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>dev<span class="w"> </span>eth1<span class="w"> </span><span class="m">10</span>.0.10.2/24
+<span class="gp">[root@PC2 ~]#</span>
+</code></pre></div></p>
+<p>Кроме настройки локального соединения необходимо скачать специальные утилиты для настройки сетевой файловой системы. Для этого необходимо подключить ВМ к глобальной сети и загрузить установочные пакеты.</p>
+<ol>
+<li>Выполните на обеих ВМ DHCP-настройку интерфейса eth0: </li>
+</ol>
+<p><code>@PC1</code>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC1 ~]# </span>dhcpcd<span class="w"> </span>eth0
+<span class="gp">[root@PC1 ~]#</span>
+</code></pre></div></p>
+<p><code>@PC2</code>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC2 ~]# </span>dhcpcd<span class="w"> </span>eth0
+<span class="gp">[root@PC2 ~]#</span>
+</code></pre></div></p>
+<ol>
+<li>Для установки пакетов необходимо описать пути к репозиториям пакетов в сети. Данные о репозиториях пишутся в <code>/etc/apt/sources.list.d/alt.list</code>. В образах ВМ уже описаны некоторые пути, но для нашей задачи они неактуальны, их можно игнорировать.</li>
+</ol>
+<p><code>@PC1:/etc/apt/sources.list.d/alt.list</code>
+<div class="highlight"><pre><span></span><code><span class="go">rpm [alt] http://ftp.altlinux.org/pub/distributions/ALTLinux/Sisyphus x86_64 debuginfo</span>
+<span class="go">rpm [alt] http://ftp.altlinux.org/pub/distributions/ALTLinux/Sisyphus x86_64 classic</span>
+<span class="go">rpm [alt] http://ftp.altlinux.org/pub/distributions/ALTLinux/Sisyphus noarch classic</span>
+</code></pre></div></p>
+<p><code>@PC2:/etc/apt/sources.list.d/alt.list</code>
+<div class="highlight"><pre><span></span><code><span class="go">rpm [alt] http://ftp.altlinux.org/pub/distributions/ALTLinux/Sisyphus x86_64 debuginfo</span>
+<span class="go">rpm [alt] http://ftp.altlinux.org/pub/distributions/ALTLinux/Sisyphus x86_64 classic</span>
+<span class="go">rpm [alt] http://ftp.altlinux.org/pub/distributions/ALTLinux/Sisyphus noarch classic</span>
+</code></pre></div></p>
+<p>После описания пути к репозиториям для установки необходимых утилит выполните следующие команды:</p>
+<p><code>@PC1</code>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC1 ~]# </span>apt-get<span class="w"> </span>update
+<span class="gp">[root@PC1 ~]# </span>apt-get<span class="w"> </span>install<span class="w"> </span>nfs-server
+<span class="gp">[root@PC1 ~]#</span>
+</code></pre></div></p>
+<p><code>@PC2</code>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC2 ~]# </span>apt-get<span class="w"> </span>update
+<span class="gp">[root@PC2 ~]# </span>apt-get<span class="w"> </span>install<span class="w"> </span>nfs-clients
+<span class="gp">[root@PC2 ~]#</span>
+</code></pre></div></p>
+<h4 id="настройка-nfs-сервера">Настройка NFS-сервера</h4>
+<p>Для настройки NFS-сервера, с которого будет раздаваться NFS, необходимо:</p>
+<ol>
+<li>Создать экспортируемый каталог. Для простоты настройки задать ему права 0777.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC1 ~]# </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/nfs/share
+<span class="gp">[root@PC1 ~]# </span>chmod<span class="w"> </span><span class="m">0777</span><span class="w"> </span>/srv/nfs/share
+<span class="gp">[root@PC1 ~]#</span>
+</code></pre></div>
+<ol>
+<li>Настроить <code>/etc/exports</code> для описания настроек NFS.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC1 ~]# </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"/srv/nfs/share 10.0.10.0/24(rw,sync,no_subtree_check)"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>/etc/exports
+<span class="gp">[root@PC1 ~]#</span>
+</code></pre></div>
+<ol>
+<li>Запустить службы NFS</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC1 ~]# </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>rpcbind<span class="w"> </span>
+<span class="gp">[root@PC1 ~]# </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>nfs-server
+<span class="gp">[root@PC1 ~]# </span>exportfs<span class="w"> </span>-rav
+<span class="gp">[root@PC1 ~]#</span>
+</code></pre></div>
+<h4 id="настройка-nfs-клиента">Настройка NFS-клиента</h4>
+<p>Для настройки NFS-клиента и подключения NFS необходимо:</p>
+<ol>
+<li>Создать точку монтирования</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC2 ~]# </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/mnt/nfs-share
+</code></pre></div>
+<ol>
+<li>Смонтировать NFS-каталог</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC2 ~]# </span>mount<span class="w"> </span>-t<span class="w"> </span>nfs<span class="w"> </span><span class="m">10</span>.0.10.1:/srv/nfs/share<span class="w"> </span>/mnt/nfs-share
+</code></pre></div>
+<h4 id="проверка-монтирования-и-автомонтирование">Проверка монтирования и автомонтирование</h4>
+<p>Для проверки монтирования запустите:</p>
+<p><div class="highlight"><pre><span></span><code><span class="gp">[root@PC2 ~]# </span>findmnt<span class="w"> </span>/mnt/nfs-share
+<span class="gp">[root@PC2 ~]# </span>df<span class="w"> </span>-h<span class="w"> </span>/mnt/nfs-share
+</code></pre></div>
+Затем добавьте в директорию файл и убедитесь, что он сохранился на другой ВМ:</p>
+<div class="highlight"><pre><span></span><code><span class="gp"># </span>ls<span class="w"> </span>-la<span class="w"> </span>/mnt/nfs-share
+<span class="gp"># </span>cat<span class="w"> </span>/mnt/nfs-share/server.txt
+<span class="gp">[root@PC2 ~]# </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"file from client"</span><span class="w"> </span>&gt;<span class="w"> </span>/mnt/nfs-share/client.txt
+<span class="gp">[root@PC2 ~]# </span>ls<span class="w"> </span>-la<span class="w"> </span>/mnt/nfs-share
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC1 ~]# </span>ls<span class="w"> </span>-la<span class="w"> </span>/srv/nfs/share
+<span class="gp">[root@PC1 ~]# </span>cat<span class="w"> </span>/srv/nfs/share/client.txt
+<span class="gp">[root@PC1 ~]# </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"file from server"</span><span class="w"> </span>&gt;<span class="w"> </span>/srv/nfs/share/server.txt
+<span class="gp">[root@PC1 ~]# </span>ls<span class="w"> </span>-la<span class="w"> </span>/srv/nfs/share
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC2 ~]# </span>ls<span class="w"> </span>-la<span class="w"> </span>/mnt/nfs-share
+<span class="gp">[root@PC2 ~]# </span>cat<span class="w"> </span>/mnt/nfs-share/server.txt
+</code></pre></div>
+<p>Для автомонтирования файловой системы аналогично /proc или /tmp добавьте описание NFS в <code>/etc/fstab</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC2 ~]# </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"10.0.10.1:/srv/nfs/share /mnt/nfs-share nfs defaults,_netdev,vers=4 0 0"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>/etc/fstab
+<span class="gp">[root@PC2 ~]#</span>
+</code></pre></div>
+<p>Проверьте запись:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@PC2 ~]# </span>umount<span class="w"> </span>/mnt/nfs-share
+<span class="gp">[root@PC2 ~]# </span>mount<span class="w"> </span>-a
+<span class="gp">[root@PC2 ~]# </span>findmnt<span class="w"> </span>/mnt/nfs-share
+</code></pre></div>
+<p>Завершите отчёты с помощью <code>Ctrl+D</code>. Полученные отчёты <code>report.01.pc1</code> и <code>report.01.pc2</code> пришлите на почту преподавателя с указанием ФИО. Тема письма должна быть «[LinuxPractice4]&lt;Фамилия&gt; &lt;Имя&gt;»</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":[],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Скопировано в буфер","clipboard.copy":"Копировать в буфер","clipboard.error":"Could not copy to clipboard","search.result.more.one":"Ещё 1 на этой странице","search.result.more.other":"Ещё # на этой странице","search.result.none":"Совпадений не найдено","search.result.one":"Найдено 1 совпадение","search.result.other":"Найдено совпадений: #","search.result.placeholder":"Начните печатать для поиска","search.result.term.missing":"Отсутствует","select.version":"Выберите версию"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../javascripts/linux-practic-mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

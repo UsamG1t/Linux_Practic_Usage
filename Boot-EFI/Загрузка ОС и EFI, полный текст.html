@@ -1,0 +1,1483 @@
+
+
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Материалы курса по практическому использованию Linux">
+      
+      
+      
+        <link rel="canonical" href="https://usamg1t.github.io/Linux_Practic_Usage/Boot-EFI/%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0%20%D0%9E%D0%A1%20%D0%B8%20EFI,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%BA%D1%81%D1%82.html">
+      
+      
+      
+      
+        <link rel="prev" href="./index.html">
+      
+      
+        <link rel="next" href="./%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0%20%D0%9E%D0%A1%20%D0%B8%20EFI.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Загрузка ОС и EFI, полный текст - Практическое использование Linux</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Перейти к содержанию
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../index.html" title="Практическое использование Linux" class="md-header__button md-logo" aria-label="Практическое использование Linux" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Навигация</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Практическое использование Linux
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Загрузка ОС и EFI, полный текст
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Поиск</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Поиск">
+  <button type="button" class="md-search__button">
+    Поиск
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Практическое использование Linux" class="md-nav__button md-logo" aria-label="Практическое использование Linux" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Практическое использование Linux
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  README
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Boot EFI
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Boot EFI
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Загрузка ОС, EFI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Загрузка ОС и EFI, полный текст
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0%20%D0%9E%D0%A1%20%D0%B8%20EFI,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%BA%D1%81%D1%82.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Загрузка ОС и EFI, полный текст
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#задача-загрузки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задача загрузки
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bios-и-mbr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BIOS и MBR
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uefi-как-современная-модель-загрузки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UEFI как современная модель загрузки
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="UEFI как современная модель загрузки">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#управление-загрузочными-записями-с-помощью-efibootmgr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Управление загрузочными записями с помощью efibootmgr
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guid-partition-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GUID Partition Table
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GUID Partition Table">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#структура-gpt-на-диске" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Структура GPT на диске
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#efi-system-partition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        EFI System Partition
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#многофункциональный-загрузчик-grub" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Многофункциональный загрузчик GRUB
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Многофункциональный загрузчик GRUB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#возможность-обойтись-без-grub" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Возможность обойтись без GRUB
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0%20%D0%9E%D0%A1%20%D0%B8%20EFI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Загрузка ОС и EFI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FileSystem Mounting
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  FileSystem Mounting
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FileSystem-Mounting/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Структура файловой системы
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FileSystem-Mounting/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%BE%D0%B9%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%BA%D1%81%D1%82.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Структура файловой системы, полный текст
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FileSystem-Mounting/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%BE%D0%B9%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Структура файловой системы
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Process Management
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Process Management
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Process-Management/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Управление процессами
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Process-Management/%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%B0%D0%BC%D0%B8,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%BA%D1%81%D1%82.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Управление процессами, полный текст
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Process-Management/%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%B0%D0%BC%D0%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Что такое процесс?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SystemServices
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  SystemServices
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SystemServices/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Принципы настройки сетевых служб
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SystemServices/%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D1%8B%D1%85%20%D1%81%D0%BB%D1%83%D0%B6%D0%B1,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%BA%D1%81%D1%82.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Перманентная настройка сети с помощью systemd-networkd
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SystemServices/%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D1%8B%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D1%8B%D1%85%20%D1%81%D0%BB%D1%83%D0%B6%D0%B1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Принципы настройки сетевых служб
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Terminal Shell
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Terminal Shell
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Terminal-Shell/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Работа в командной строке
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Terminal-Shell/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%D0%B2%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%BE%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B5,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%BA%D1%81%D1%82.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Работа в командной строке, полный текст
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Terminal-Shell/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%D0%B2%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%BE%D0%B9%20%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Работа в командной строке
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#задача-загрузки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задача загрузки
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bios-и-mbr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BIOS и MBR
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uefi-как-современная-модель-загрузки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UEFI как современная модель загрузки
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="UEFI как современная модель загрузки">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#управление-загрузочными-записями-с-помощью-efibootmgr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Управление загрузочными записями с помощью efibootmgr
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guid-partition-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GUID Partition Table
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GUID Partition Table">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#структура-gpt-на-диске" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Структура GPT на диске
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#efi-system-partition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        EFI System Partition
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#многофункциональный-загрузчик-grub" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Многофункциональный загрузчик GRUB
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Многофункциональный загрузчик GRUB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#возможность-обойтись-без-grub" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Возможность обойтись без GRUB
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+  <h1>Загрузка ОС и EFI, полный текст</h1>
+
+<p>На этой лекции будет рассмотрен процесс загрузки ОС. Будет рассмотрена схема работы BIOS, а также обсуждена работа UEFI, GPT и GRUB</p>
+<h2 id="задача-загрузки">Задача загрузки</h2>
+<p>Загрузка ОС — это многоуровневый процесс передачи управления от одних программных компонентов к другим, целью которых является непосредственно корректный и полный запуск операционной системы. Одни компоненты отвечают за «включение железа» (обнаружение, проверка и инициализация требуемых аппаратных компонентов системы), за ними идут компоненты, отвечающие за выбор загрузочных программ, и, наконец, компоненты, непосредственно запускающие ОС и передающие ей управление.</p>
+<p>В рамках загрузки необходимо провести следующие действия:</p>
+<ol>
+<li><strong>Инициализация.</strong> Первое, что необходимо сделать при включении устройства это привести в рабочее состояние процессор, память, контроллеры дисков. Код для поиска доступных к инициализации компонентов и активации основных элементов управления хранится в энергонезависимой памяти (в современных компьютерах обычно используется flash-память) на материнской плате и называется <em>прошивка</em>. При запуске процессор начинает исполнение с определяемого архитектурой адреса, где находится первая инструкция прошивки.</li>
+<li><strong>Поиск источника загрузки.</strong> После активации основных компонентов прошивка сканирует доступные устройства, которые потенциально могут использоваться для загрузки: жёсткие диски, USB-флешки, сетевые интерфейсы и так далее. На основании данных настройки загрузки (то, в каком порядке и с каких источников необходимо <em>пробовать провести загрузку</em>; вообще говоря, она не обязательно произойдет с первой же записи [вдруг запись в настройках невалидна, тогда будет проведена повторная попытка загрузки со следующего варианта загрузки]) производится загрузка выбранного компонента.</li>
+<li><strong>Загрузка и запуск ядра.</strong> После выбора источника загружается непосредственно <em>загрузчик</em>. Это не обязательно отдельная промежуточная программа, он может быть частью следующей загружаемой программы [или вообще не выделяться, а быть «вплетенным» в нее; см. <em>EFI Boot Stub</em>]. Этот программный компонент более специализирован на загрузке ОС. Он занимается загрузкой образа ядра в оперативную память, подготовкой окружения для его запуска, передачей необходимых параметров и, наконец, передачей управления ядру ОС в соответствии с её загрузочным протоколом.</li>
+<li><strong>Инициализация операционной системы.</strong> После получения управления ядро ОС начинает инициализацию своих подсистем и встроенных драйверов, а затем запускает первый процесс пользовательского пространства (с идентификатором PID 1). В процессе инициализации операционной системы производится загрузка необходимых модулей ядра, подготовка и монтирование корневой файловой системы. Дальнейшей инициализацией пользовательского пространства и запуском системных служб занимается система инициализации (например, systemd или SysVinit).</li>
+</ol>
+<p>Для корректной загрузки системы важный все этапы. Каждый из них в процессе развития вычислительных систем претерпел немалое количество изменений. В дальнейшем разговоре мы постараемся лучше разобраться с тем, как был устроен процесс загрузки ОС раньше (в частности, рассмотрим BIOS как традиционную системную прошивку IBM PC-совместимых компьютеров), и как он изменился с приходом современных решений.</p>
+<h2 id="bios-и-mbr">BIOS и MBR</h2>
+<p>Чтобы понять, почему нужен был UEFI, нужно разобраться в BIOS. Сейчас эта аббревиатура (Basic Input/Output System) стала именем нарицательным для всех системных прошивок ПК, однако традиционная реализация BIOS была разработкой компании IBM, представленной в 1981 году.</p>
+<p>Принцип работы BIOS был поразительно прост: он читал первый сектор выбранного диска (на этом секторе должен был размещаться код загрузчика), размещал его в оперативную память, проверял наличие загрузочной сигнатуры и передавал управление загрузчику, который формально был им прочитан и записан (вообще говоря, что там на самом деле было написано, никак не проверялось). Загрузчик просматривал таблицу разделов, находил активную загрузочную запись, после чего также просто загружал сектор, на который она указывала, и передавал управление. В начальном секторе выбранного раздела — <em>Volume Boot Record (VBR)</em> — размещался код следующего этапа загрузки. Этот код мог самостоятельно продолжить загрузку ОС либо загрузить более функциональные компоненты загрузчика, способные работать с файловыми системами, находить и загружать ядро ОС.</p>
+<p>За простотой системы скрывалось столько legacy-решений (Legacy — унаследованная технология, интерфейс, формат или система, продолжающие использоваться после появления более современных решений для поддержания совместимости / из-за сложности перехода на современное решение / зависимости оборудования и так далее), что дальнейшее развитие BIOS становилось всё сложнее, а необходимость обратной совместимости препятствовала полноценному изменению его архитектуры. Пройдёмся лишь по самым значимым таким решениям:
+ + Поскольку Legacy BIOS (непосредственно IBM PC-совместимый) писался под IBM-устройства, он был строго привязан под их архитектуру и аппаратную платформу. Для систем не с x86, а с ARM, MIPS и другими возможности работать с ним не было. Это порождало множество одинаковых по своей логике решений для каждой отдельной платформы;
+ + Традиционный механизм загрузки с диска посредством BIOS был весьма ограничен. BIOS считывал первый сектор выбранного диска, в котором должен был находиться исполняемый код для продолжения загрузки, и передавал ему управление. При этом BIOS не занимался ни разбором таблицы разделов, ни поиском загрузочных файлов в файловых системах — вся дальнейшая работа возлагалась на код начального загрузчика. При использовании MBR-разметки в первых 512 байтах диска необходимо было уместить как код этого загрузчика, так и саму таблицу разделов. Столь небольшой размер выделенной под код области приводил к необходимости организации многоэтапной загрузки: каждый последующий компонент загружал и запускал следующий, постепенно расширяя доступные возможности.
+ + В работе BIOS было использовано огромное количество «магических чисел». Так, например, адрес размещения загрузочного сектора был строго фиксирован: <code>0x7C00</code>. BIOS считывал первый сектор диска с MBR-загрузчиком, загружал его на этот адрес и передавал туда управление. Этот загрузчик копировал себя на некоторое свободное место в памяти, уже сам на адрес <code>0x7C00</code> загружал данные из сектора, указанного в выбранной записи раздела и передавал управление туда. Ещё одно магическое число возникало при распознавании загрузочного сектора. Определение того, является ли сектор загрузочным или нет, проверялось просто наличием двух байт сигнатуры <code>0x55АА</code> в конце. При нарушении сигнатуры при всей правильности остальных данных загрузка по этой записи не продолжалась.</p>
+<p>Сама структура <em>Master Boot Record (MBR)</em>, содержащая таблицу разделов диска и начальный загрузочный код, также была жёстко ограниченной. Структура MBR занимала 512 байт и имела следующий вид:</p>
+<p><img alt="" src="./Attached_materials/MBR_Structure.png" /></p>
+<ul>
+<li>446 байт области загрузочного кода и данных</li>
+<li>64 байта таблицы разделов строго на 4 записи</li>
+<li>2 байта сигнатуры (0x55AA)</li>
+</ul>
+<p>Перечислим здесь основные legacy-решения:
+ + Во-первых, жёсткое ограничение на количество записей. Формат MBR предусматривал всего четыре записи таблицы разделов. Для обхода этого ограничения был введён механизм расширенных разделов: одна из четырёх записей MBR могла описывать не обычный первичный раздел (Primary Partition), а расширенный раздел (Extended Partition), внутри которого размещались логические разделы (Logical Partitions). Для их описания использовалась структура связного списка — цепочка Extended Boot Record (EBR). Каждый элемент такой цепочки обычно содержал две значимые записи: описание текущего логического раздела и ссылку на следующий EBR (если он существовал). При чтении разметки диска программное обеспечение последовательно обходило эту цепочку, получая сведения обо всех логических разделах.
+ + Поскольку запись MBR-таблицы могла адресовать только 32-битные адреса, для традиционных систем с MBR при размере логического сектора 512 байт был предел диапазона адресации диска в 2 ТиБ.
+ + Формат MBR не предусматривал собственных механизмов контроля целостности и резервирования таблицы разделов, а следовательно, и встроенных механизмов её восстановления из резервной копии при повреждении.</p>
+<h2 id="uefi-как-современная-модель-загрузки">UEFI как современная модель загрузки</h2>
+<p>К началу 2000-х Intel и другие компании разработали новый унифицированный стандарт взаимодействия программных компонентов с прошивкой — UEFI (Unified Extensible Firmware Interface).</p>
+<p>UEFI проектировалcя как применимый к различным аппаратным архитектурам интерфейс. Загружаемые компоненты, которыми оперирует UEFI, стали более высокоуровневыми: вместо непосредственного запуска кода из загрузочного сектора диска предусматривается загрузка исполняемых образов стандартизованного формата PE/COFF — EFI-приложений и EFI-драйверов. Такие компоненты имеют общую модель взаимодействия с UEFI, хотя их исполняемый код обычно зависит от аппаратной архитектуры. UEFI предоставляет программным компонентам стандартизованные интерфейсы взаимодействия с ресурсами системы: оперативной памятью, накопителями, файловыми системами, сетевыми устройствами и так далее. При этом часть предоставляемых прошивкой сервисов (<em>Boot Services</em>) доступна только на этапе загрузки, а другая часть (<em>Runtime Services</em>) может использоваться и после запуска операционной системы. В частности, благодаря Runtime Services операционная система может работать с переменными UEFI.</p>
+<p>Для описания настроек используются специализированные параметры, записываемые в NVRAM для сохранения параметров при выключении устройства. Данные параметры называются <em>Boot Variables</em> — подмножество EFI-переменных, через поторые организован простейший интерфейс управления загрузкой. С этими параметрами можно работать с помощью утилиты <code>efibootmgr</code>. Основных загрузочных переменных немного:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">[papillon_rouge@BaseALT-Papillon ~]$ </span>efibootmgr
+<span class="go">BootCurrent: 0000</span>
+<span class="go">Timeout: 0 seconds</span>
+<span class="go">BootOrder: 0000,0005,0003,0004,0006,0007,0001,0002</span>
+<span class="go">Boot0000* ALT Linux     HD(1,GPT,603203f2-cb05-9547-a825-644ead6d4cb0,0x800,0xff800)/\EFI\altlinux\shimx64.efi0400000049535048</span>
+<span class="go">Boot0001* Wi-Fi IPV4 Network    PciRoot(0x0)/Pci(0x14,0x3)/MAC(4c5f70e779fd,1)/Wi-Fi(00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00)/IPv4(0.0.0.0,0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)4eac0881119f594d850ee21a522c59b20000000049535048</span>
+<span class="go">Boot0002* Wi-Fi IPV6 Network    PciRoot(0x0)/Pci(0x14,0x3)/MAC(4c5f70e779fd,1)/Wi-Fi(00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00)/IPv6([::],0,Static,[::],[::],64)4eac0881119f594d850ee21a522c59b20000000049535048</span>
+<span class="go">Boot0003* IPV4 Network - Realtek PCIe GBE Family Controller     PciRoot(0x0)/Pci(0x1c,0x0)/Pci(0x0,0x0)/MAC(2c58b9589ec7,0)/IPv4(0.0.0.0,0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)4eac0881119f594d850ee21a522c59b20000000049535048</span>
+<span class="go">Boot0004* IPV6 Network - Realtek PCIe GBE Family Controller     PciRoot(0x0)/Pci(0x1c,0x0)/Pci(0x0,0x0)/MAC(2c58b9589ec7,0)/IPv6([::],0,Static,[::],[::],64)4eac0881119f594d850ee21a522c59b20000000049535048</span>
+<span class="go">Boot0005  USB:          PciRoot(0x0)/Pci(0x14,0x0)4eac0881119f594d850ee21a522c59b20b80010049535048</span>
+<span class="go">Boot0006  USB NETWORK BOOT:     PciRoot(0x0)/Pci(0x0,0x0)/IPv4(0.0.0.0,0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)4eac0881119f594d850ee21a522c59b21b08020049535048</span>
+<span class="go">Boot0007  USB NETWORK BOOT:     PciRoot(0x0)/Pci(0x0,0x0)/IPv6([::],0,Static,[::],[::],0)4eac0881119f594d850ee21a522c59b21b10020049535048</span>
+<span class="gp">[papillon_rouge@BaseALT-Papillon ~]$</span>
+</code></pre></div>
+<ul>
+<li><code>Boot####</code> — переменные описания конкретного варианта загрузки. В них содержат название варианта загрузки, путь к устройству и загружаемому компоненту, а также дополнительные параметры;</li>
+<li><code>BootOrder</code> — порядок автоматических попыток загрузки. Менеджер загрузки UEFI последовательно рассматривает активные варианты загрузки (они помечены звездочками <code>*</code>), идентификаторы которых указаны в данной переменной. При невозможности загрузить и запустить выбранный компонент производится переход к следующему варианту;</li>
+<li><code>BootNext</code> — идентификатор варианта загрузки, которому будет однократно отдан приоритет при следующем запуске устройства без изменения <code>BootOrder</code>. При следующей активации EFI она в первую очередь будет загружать указанную запись;</li>
+<li><code>BootCurrent</code> — идентификатор варианта загрузки, выбранного менеджером загрузки UEFI при текущем запуске устройства. В отличие от остальных рассматриваемых переменных, данная переменная не является энергонезависимой и устанавливается заново при загрузке;</li>
+<li><code>Timeout</code> — Задержка перед автоматическим выбором записи при загрузке.</li>
+</ul>
+<h3 id="управление-загрузочными-записями-с-помощью-efibootmgr">Управление загрузочными записями с помощью efibootmgr</h3>
+<p>Утилита <code>efibootmgr</code> позволяет не только просматривать загрузочные переменные UEFI, но и изменять их: управлять порядком загрузки, задавать вариант загрузки на следующий запуск устройства, активировать и деактивировать загрузочные записи, создавать новые и удалять существующие.</p>
+<p>Для работы утилиты необходимо, чтобы Linux был загружен в режиме UEFI, а ядро ОС поддерживало доступ к EFI-переменным.</p>
+<p>Проверить наличие интерфейса EFI в Linux можно следующим образом:</p>
+<div class="highlight"><pre><span></span><code><span class="o">[</span>root@BaseALT-Papillon<span class="w"> </span>~<span class="o">]</span><span class="c1"># ls /sys/firmware/efi</span>
+</code></pre></div>
+<ol>
+<li>Порядок загрузки</li>
+</ol>
+<p>Рассмотрим порядок загрузки из примера:</p>
+<div class="highlight"><pre><span></span><code><span class="go">BootOrder: 0000,0005,0003,0004,0006,0007,0001,0002</span>
+</code></pre></div>
+<p>Изменим приоритет сетевой загрузки, поставив IPv6 перед IPv4:</p>
+<div class="highlight"><pre><span></span><code><span class="o">[</span>root@BaseALT-Papillon<span class="w"> </span>~<span class="o">]</span><span class="c1"># efibootmgr -o 0000,0005,0004,0003,0006,0007,0001,0002</span>
+</code></pre></div>
+<p>После выполнения команды переменная <code>BootOrder</code> будет изменена. Проверить это можно повторным вызовом <code>efibootmgr</code>.</p>
+<ol>
+<li>Однократный выбор загрузки</li>
+</ol>
+<p>Если необходимо изменить вариант загрузки только для следующего запуска устройства, менять <code>BootOrder</code> необязательно. Для этого используется переменная <code>BootNext</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="go">BootCurrent: 0000</span>
+</code></pre></div>
+<p>Установим эту же запись в качестве варианта следующей загрузки:</p>
+<div class="highlight"><pre><span></span><code><span class="o">[</span>root@BaseALT-Papillon<span class="w"> </span>~<span class="o">]</span><span class="c1"># efibootmgr -n 0000</span>
+</code></pre></div>
+<p>После этого в выводе <code>efibootmgr</code> появится дополнительная строка:</p>
+<div class="highlight"><pre><span></span><code><span class="go">BootNext: 0000</span>
+</code></pre></div>
+<p>При следующем запуске устройства менеджер загрузки UEFI в первую очередь попытается использовать указанную запись. Содержимое <code>BootOrder</code> при этом не изменится. Если необходимость в однократном изменении порядка загрузки отпала, переменную можно удалить:</p>
+<div class="highlight"><pre><span></span><code><span class="o">[</span>root@BaseALT-Papillon<span class="w"> </span>~<span class="o">]</span><span class="c1"># efibootmgr -N</span>
+</code></pre></div>
+<ol>
+<li>Активация/деактивация записи</li>
+</ol>
+<p>Звёздочка после идентификатора загрузочной записи в выводе <code>efibootmgr</code> обозначает, что данная запись является активной. Неактивные записи могут присутствовать в <code>BootOrder</code>, однако при обычной автоматической загрузке менеджер загрузки UEFI пропускает их.</p>
+<p>Например, запись <code>Boot0005</code> не является активной:</p>
+<div class="highlight"><pre><span></span><code><span class="go">Boot0005  USB: ...</span>
+</code></pre></div>
+<p>Активируем её:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>efibootmgr<span class="w"> </span>-b<span class="w"> </span><span class="m">0005</span><span class="w"> </span>-a
+</code></pre></div>
+<p>В выводе <code>efibootmgr</code> рядом с идентификатором записи появится звёздочка:</p>
+<div class="highlight"><pre><span></span><code><span class="go">Boot0005* USB: ...</span>
+</code></pre></div>
+<p>Для деактивации записи используется параметр <code>-A</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="o">[</span>root@BaseALT-Papillon<span class="w"> </span>~<span class="o">]</span><span class="c1"># efibootmgr -b 0005 -A</span>
+</code></pre></div>
+<p>При этом сама загрузочная запись не удаляется.</p>
+<ol>
+<li>Изменение времени ожидания</li>
+</ol>
+<p>Установим задержку перед автоматическим выбором варианта загрузки в пять секунд:</p>
+<div class="highlight"><pre><span></span><code><span class="o">[</span>root@BaseALT-Papillon<span class="w"> </span>~<span class="o">]</span><span class="c1"># efibootmgr -t 5</span>
+</code></pre></div>
+<p>В выводе <code>efibootmgr</code> получим:</p>
+<div class="highlight"><pre><span></span><code><span class="go">Timeout: 5 seconds</span>
+</code></pre></div>
+<p>Восстановим исходное значение:</p>
+<div class="highlight"><pre><span></span><code><span class="o">[</span>root@BaseALT-Papillon<span class="w"> </span>~<span class="o">]</span><span class="c1"># efibootmgr -t 0</span>
+</code></pre></div>
+<h3 id="guid-partition-table">GUID Partition Table</h3>
+<p>На замену традиционному формату таблицы разделов MBR пришёл новый — GPT (GUID Partition Table). Для обеспечения частичной совместимости со старым программным обеспечением в начале диска сохранялась специальная защитная структура MBR (Protective MBR). При этом GPT позволяла описывать значительно большее количество разделов и работать с накопителями существенно большего объёма.</p>
+<p>Каждому диску и каждому создаваемому разделу в GPT присваиваются уникальные 128-битные идентификаторы GUID, позволяющие однозначно идентифицировать диски и разделы. Кроме того, посредством отдельного GUID описывается тип каждого раздела. Размер записей в таблице увеличился с 16 до, как правило, 128 байт. Записи стали содержать дополнительные параметры разделов. В отличие от MBR, количество записей в GPT не было жёстко фиксированным. Наиболее распространённая конфигурация таблицы предусматривала 128 записей. При необходимости формат GPT позволял создавать таблицы с большим количеством записей без использования дополнительных цепочек расширенных разделов, характерных для MBR. В GPT изначально были предусмотрены системы контроля целостности и резервного копирования таблицы: CRC32-коды для проверки заголовка и записей таблицы, дублирование заголовка и резервная копия массива записей в конце диска.</p>
+<h4 id="структура-gpt-на-диске">Структура GPT на диске</h4>
+<p><img alt="GUID Partition Table Scheme" src="./Attached_materials/GUID_Partition_Table_Scheme.png" /></p>
+<div class="highlight"><pre><span></span><code>LBA 0          Protective MBR (для совместимости со старыми программами)
+LBA 1          Primary GPT Header
+LBA 2-33       Partition Entry Array (128 записей о разделах)
+
+LBA 34..N-34    Область размещения разделов
+
+LBA N-33..N−2    Secondary Partition Entry Array (резервная копия)
+LBA N-1         Secondary GPT Header (резервный заголовок)
+</code></pre></div>
+<ul>
+<li>Protective MBR — защитная структура формата MBR, расположенная в начале диска и содержащая специальную запись о разделе типа 0xEE. Предназначена для предотвращения случайного повреждения GPT-разметки устаревшим программным обеспечением, не поддерживающим GPT</li>
+<li>Primary GPT Header — заголовок таблицы. Содержит сигнатуру "EFI PART", версию, размеры, CRC32 целостности, адреса основного и резервного заголовков.</li>
+<li>Partition Entry Array — непосредственно массив записей о разделах. Каждая запись содержит тип раздела (GUID), уникальный GUID раздела, начальный и конечный LBA, атрибуты, имя раздела.</li>
+<li>Резервные копии в конце диска</li>
+</ul>
+<h3 id="efi-system-partition">EFI System Partition</h3>
+<p>Поскольку UEFI предусматривает загрузку исполняемых файлов, прошивке необходимо обеспечить возможность работы с файловой системой, на которой они располагаются. При этом различные операционные системы могут использовать совершенно разные файловые системы, поддержка всех которых со стороны прошивки нецелесообразна. Поэтому для хранения загрузочных программ и сопутствующих данных предусмотрен специальный раздел — EFI System Partition (ESP), для которого стандартизованы формат файловой системы и основные правила организации каталогов.</p>
+<p>ESP не привязан к конкретной операционной системе и может совместно использоваться несколькими установленными ОС. На нём размещаются исполняемые EFI-образы и сопутствующие данные, необходимые для первоначальных этапов загрузки. При этом в системе может существовать несколько ESP, а часть загрузочных компонентов может располагаться на других разделах диска.</p>
+<p>Структура его ФС фиксирована (<code>/boot/efi</code> — это <em>точка монтирования</em> раздела ESP к рассматриваемой ФС; про точки монтирования подробнее будет рассказано в соответствующей лекции):</p>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@BaseALT-Papillon ~]# </span>tree<span class="w"> </span>/boot/efi
+<span class="go">/boot/efi</span>
+<span class="go">└── EFI</span>
+<span class="go">    ├── altlinux</span>
+<span class="go">    │   ├── BOOTX64.CSV</span>
+<span class="go">    │   ├── grub.cfg</span>
+<span class="go">    │   ├── grubx64.efi</span>
+<span class="go">    │   ├── mmx64.efi</span>
+<span class="go">    │   └── shimx64.efi</span>
+<span class="go">    └── BOOT</span>
+<span class="go">        ├── BOOTX64.EFI</span>
+<span class="go">        ├── fbx64.efi</span>
+<span class="go">        └── mmx64.efi</span>
+
+<span class="go">4 directories, 8 files</span>
+<span class="gp">[root@BaseALT-Papillon ~]#</span>
+</code></pre></div>
+<p><img alt="Структура FAT32 в ESP" src="./Attached_materials/Fat32_structure.png" /></p>
+<p>Для ESP на постоянных накопителях стандартом UEFI предусмотрена файловая система FAT32. Это относительно простая и широко поддерживаемая файловая система, в которой размещение файлов описывается цепочками кластеров, связи между которыми хранятся в специальной таблице — File Allocation Table (FAT). Основная директория <code>EFI</code> содержит поддиректорию <code>BOOT</code> хранения основного загрузчика, а также поддиректории конкретных производителей и программных компонентов.</p>
+<h2 id="многофункциональный-загрузчик-grub">Многофункциональный загрузчик GRUB</h2>
+<p>Хотя UEFI и может запустить соответствующим образом подготовленное ядро Linux напрямую, во многих дистрибутивах для загрузки ОС используется отдельный загрузчик. Одним из наиболее распространённых загрузчиков является GRUB (GRand Unified Bootloader), который мы и будем рассматривать.</p>
+<p>GRUB позволяет организовать более сложную схему загрузки:</p>
+<ul>
+<li>Предоставлять меню выбора операционной системы и версии ядра;</li>
+<li>Передавать ядру ОС дополнительные параметры загрузки;</li>
+<li>Загружать дополнительные компоненты, необходимые для запуска ОС (например, initramfs);</li>
+<li>Работать с различными файловыми системами и поддерживаемыми форматами шифрования накопителей;</li>
+<li>Передавать управление другим загрузчикам.</li>
+</ul>
+<p>Современный GRUB поддерживает как традиционную BIOS-загрузку, так и загрузку в окружении UEFI, для которых используются соответствующие варианты его сборки. Кроме того, GRUB может передавать управление другим загрузчикам операционных систем (такой механизм называется chainloading).</p>
+<p>Настройка GRUB осуществляется через описание параметров в <code>/etc/default/grub</code> и отдельных сценариев в <code>/etc/grub.d/</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">[root@BaseALT-Papillon ~]# </span>cat<span class="w"> </span>/etc/default/grub
+<span class="go">GRUB_SYSCONFIG_VERSION=1</span>
+
+<span class="go">GRUB_AUTOUPDATE_CFG=true</span>
+<span class="go">GRUB_AUTOUPDATE_CFGNAME=/boot/grub/grub.cfg</span>
+<span class="go">GRUB_TOP_LEVEL=/boot/vmlinuz</span>
+
+<span class="go">GRUB_VMLINUZ_SYMLINKS=yes</span>
+
+<span class="go">GRUB_DISABLE_RECOVERY=false</span>
+
+<span class="go">GRUB_CMDLINE_LINUX_DEFAULT=' resume=/dev/disk/by-uuid/32d7db08-b2f0-4f5f-9465-ae598d68e3ba panic=30 quiet splash kvm.enable_virt_at_load=0 psi=1 intel_pstate=active intel_pstate=per_cpu_perf_limits'</span>
+<span class="go">GRUB_CMDLINE_LINUX=''</span>
+<span class="go">GRUB_CMDLINE_LINUX_RECOVERY='failsafe vga=normal kvm.enable_virt_at_load=0'</span>
+<span class="go">GRUB_TERMINAL_OUTPUT='gfxterm'</span>
+<span class="go">GRUB_GFXMODE='auto'</span>
+<span class="go">GRUB_DEFAULT='saved'</span>
+<span class="go">GRUB_SAVEDEFAULT=true</span>
+
+<span class="go">GRUB_COLOR_NORMAL=light-gray/black</span>
+<span class="go">GRUB_COLOR_HIGHLIGHT=white/dark-gray</span>
+
+<span class="go">GRUB_DISTRIBUTOR="ALT Linux"</span>
+
+<span class="go">GRUB_BOOTLOADER_ID="altlinux"</span>
+<span class="gp">[root@BaseALT-Papillon ~]#</span>
+</code></pre></div>
+<p>После изменения параметров необходимо заново сгенерировать конфигурационный файл GRUB (/boot/grub/grub.cfg). Для этого в ALT Linux используется утилита update-grub, являющаяся обёрткой над grub-mkconfig. При этом исполняемый EFI-образ загрузчика не пересоздаётся: изменяется только конфигурация, которую GRUB будет использовать при последующей загрузке.</p>
+<p>Изменения в параметры загрузки можно вносить и непосредственно при запуске системы. Для этого необходимо в меню GRUB выбрать нужный пункт загрузки и нажать клавишу <code>e</code>, открывающую редактор команд данного пункта. После внесения изменений загрузку можно продолжить с помощью сочетания <code>Ctrl+X</code>. Внесённые таким образом изменения применяются только к текущей загрузке и не сохраняются в конфигурационных файлах.</p>
+<h3 id="возможность-обойтись-без-grub">Возможность обойтись без GRUB</h3>
+<p>UEFI может запустить ядро Linux напрямую, без отдельного загрузчика GRUB. Такой механизм называется EFI Boot Stub. При сборке ядра Linux с опцией CONFIG_EFI_STUB в его образ включается специальный загрузочный код, а сам образ получает необходимые заголовки формата PE/COFF. Благодаря этому прошивка UEFI может загрузить и запустить данный образ как обычное EFI-приложение.</p>
+<p>При таком способе загрузки цепочка загрузки сокращается, поскольку отсутствует необходимость в отдельном загрузчике и его конфигурации. Однако сокращение цепочки не обязательно приводит к уменьшению общего времени загрузки системы.</p>
+<p>При этом сохраняется возможность использования нескольких версий ядра, передачи параметров ядру и мультизагрузки. Для различных образов ядер могут создаваться отдельные загрузочные записи UEFI, а параметры ядра могут передаваться посредством дополнительных данных этих записей.</p>
+<p>Основным недостатком такого подхода является отсутствие предоставляемых GRUB средств управления загрузкой: централизованного меню выбора ОС и версии ядра, удобного редактирования параметров непосредственно при загрузке и механизмов генерации конфигурации. Организацию этих возможностей при необходимости приходится возлагать на другие программные компоненты.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":[],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Скопировано в буфер","clipboard.copy":"Копировать в буфер","clipboard.error":"Could not copy to clipboard","search.result.more.one":"Ещё 1 на этой странице","search.result.more.other":"Ещё # на этой странице","search.result.none":"Совпадений не найдено","search.result.one":"Найдено 1 совпадение","search.result.other":"Найдено совпадений: #","search.result.placeholder":"Начните печатать для поиска","search.result.term.missing":"Отсутствует","select.version":"Выберите версию"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../javascripts/linux-practic-mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
