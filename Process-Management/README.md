@@ -32,23 +32,19 @@
 	 + Python-пакет [PySnap](https://github.com/usamg1t/neuropysnap) (Кроссплатформенный!)
 
 ```console
-[user@localhost: ~] $  cd /tmp
-[user@localhost: /tmp] $  python3 -m venv venv
-[user@localhost: /tmp] $  source venv/bin/activate
-[user@localhost: /tmp (venv)] $  pip install ~/Downloads/pysnap-0.1.1-py3-none-any.whl
-
-Processing /home/papillon_rouge/Downloads/pysnap-0.1.1-py3-none-any.whl  
-<…>
-Successfully installed prompt_toolkit-3.0.52 pysnap-0.1.1 pyte-0.8.2 wcwidth-0.6.0
-
-[user@localhost: /tmp (venv)] $ 
+[papillon_rouge@localhost ~]$ python3 -m venv .pysnap
+[papillon_rouge@localhost ~]$ source .pysnap/bin/activate
+(.pysnap) [papillon_rouge@localhost ~]$ pip install Downloads/pysnap-2.1.0-py3-none-any.whl
+Processing ./Downloads/pysnap-2.1.0-py3-none-any.whl
+…
+Successfully installed prompt_toolkit-3.0.53 pysnap-2.1.0 pyte-0.8.2 wcwidth-0.8.2
+(.pysnap) [papillon_rouge@localhost ~]$
 ```
-
 ```console
-[user@localhost: /tmp (venv)] $ pysnap import /path/to/your/image.ova BaseName
-[user@localhost: /tmp (venv)] $ pysnap protosettings BaseName
-[user@localhost: /tmp (venv)] $ pysnap clone Basename Proc_maze
-[user@localhost: /tmp (venv)] $ pysnap connect Proc_maze
+[user@localhost: /tmp (.pysnap)] $ pysnap import /path/to/your/image.ova BaseName
+[user@localhost: /tmp (.pysnap)] $ pysnap protosettings BaseName
+[user@localhost: /tmp (.pysnap)] $ pysnap clone Basename Proc_maze
+[user@localhost: /tmp (.pysnap)] $ pysnap connect Proc_maze
 ```
 
 1. Выполните DHCP-настройку интерфейса eth0: 
