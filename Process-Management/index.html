@@ -1130,22 +1130,19 @@
  + Есть удобные способы управления и взаимодействия с ВМ
      + <a href="https://github.com/FrBrGeorge/vbsnap">Shell-сценарии</a> (Linux only)
      + Python-пакет <a href="https://github.com/usamg1t/neuropysnap">PySnap</a> (Кроссплатформенный!)</p>
-<div class="highlight"><pre><span></span><code><span class="gp">[user@localhost: ~] $  </span><span class="nb">cd</span><span class="w"> </span>/tmp
-<span class="gp">[user@localhost: /tmp] $  </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
-<span class="gp">[user@localhost: /tmp] $  </span><span class="nb">source</span><span class="w"> </span>venv/bin/activate
-<span class="gp">[user@localhost: /tmp (venv)] $  </span>pip<span class="w"> </span>install<span class="w"> </span>~/Downloads/pysnap-0.1.1-py3-none-any.whl
-
-<span class="go">Processing /home/papillon_rouge/Downloads/pysnap-0.1.1-py3-none-any.whl  </span>
-<span class="go">&lt;…&gt;</span>
-<span class="go">Successfully installed prompt_toolkit-3.0.52 pysnap-0.1.1 pyte-0.8.2 wcwidth-0.6.0</span>
-
-<span class="gp">[user@localhost: /tmp (venv)] $ </span>
+<p><div class="highlight"><pre><span></span><code><span class="gp">[papillon_rouge@localhost ~]$ </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.pysnap
+<span class="gp">[papillon_rouge@localhost ~]$ </span><span class="nb">source</span><span class="w"> </span>.pysnap/bin/activate
+<span class="gp gp-VirtualEnv">(.pysnap)</span> <span class="gp">[papillon_rouge@localhost ~]$ </span>pip<span class="w"> </span>install<span class="w"> </span>Downloads/pysnap-2.1.0-py3-none-any.whl
+<span class="go">Processing ./Downloads/pysnap-2.1.0-py3-none-any.whl</span>
+<span class="go">…</span>
+<span class="go">Successfully installed prompt_toolkit-3.0.53 pysnap-2.1.0 pyte-0.8.2 wcwidth-0.8.2</span>
+<span class="gp gp-VirtualEnv">(.pysnap)</span> <span class="gp">[papillon_rouge@localhost ~]$</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="gp">[user@localhost: /tmp (venv)] $ </span>pysnap<span class="w"> </span>import<span class="w"> </span>/path/to/your/image.ova<span class="w"> </span>BaseName
-<span class="gp">[user@localhost: /tmp (venv)] $ </span>pysnap<span class="w"> </span>protosettings<span class="w"> </span>BaseName
-<span class="gp">[user@localhost: /tmp (venv)] $ </span>pysnap<span class="w"> </span>clone<span class="w"> </span>Basename<span class="w"> </span>Proc_maze
-<span class="gp">[user@localhost: /tmp (venv)] $ </span>pysnap<span class="w"> </span>connect<span class="w"> </span>Proc_maze
-</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gp">[user@localhost: /tmp (.pysnap)] $ </span>pysnap<span class="w"> </span>import<span class="w"> </span>/path/to/your/image.ova<span class="w"> </span>BaseName
+<span class="gp">[user@localhost: /tmp (.pysnap)] $ </span>pysnap<span class="w"> </span>protosettings<span class="w"> </span>BaseName
+<span class="gp">[user@localhost: /tmp (.pysnap)] $ </span>pysnap<span class="w"> </span>clone<span class="w"> </span>Basename<span class="w"> </span>Proc_maze
+<span class="gp">[user@localhost: /tmp (.pysnap)] $ </span>pysnap<span class="w"> </span>connect<span class="w"> </span>Proc_maze
+</code></pre></div></p>
 <ol>
 <li>Выполните DHCP-настройку интерфейса eth0: </li>
 </ol>
